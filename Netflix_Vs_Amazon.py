@@ -1,9 +1,12 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
 
-primeDf = pd.read_csv("Prime.csv")
-netflixDf = pd.read_csv("Netflix.csv")
+data_dir = Path(__file__).resolve().parent
+primeDf = pd.read_csv(data_dir / "Prime.csv")
+netflixDf = pd.read_csv(data_dir / "Netflix.csv")
 
 
 movies = [netflixDf[netflixDf["type"] == "Movie"], primeDf[primeDf["type"] == "Movie"]]
@@ -19,9 +22,9 @@ print(
     "4. Show Yearly Release Trends\n"
 )
 
-choice = int(input("Enter Code: "))
+choice = input("Enter Code: ").strip()
 
-if choice == 1:
+if choice == "1":
    
     fig, axs = plt.subplots(1, 2, figsize=(12, 6))
     axs[0].pie([len(movies[0]), len(tvShows[0])], labels=["Movies", "TV Shows"], autopct="%1.1f%%")
@@ -32,7 +35,7 @@ if choice == 1:
     plt.tight_layout()
     plt.show()
 
-elif choice == 2:
+elif choice == "2":
     print("\n--- Netflix Content Details ---")
     print(f"Total Titles: {len(netflixDf)}")
     print(f"Movies: {len(movies[0])}")
@@ -42,7 +45,7 @@ elif choice == 2:
     print(f"Movies: {len(movies[1])}")
     print(f"TV Shows: {len(tvShows[1])}")
 
-elif choice == 3:
+elif choice == "3":
     fig, axs = plt.subplots(1, 2, figsize=(14, 6))
     netflixDf["rating"].value_counts().head(10).plot(kind="bar", ax=axs[0], color="red")
     primeDf["rating"].value_counts().head(10).plot(kind="bar", ax=axs[1], color="blue")
@@ -52,7 +55,7 @@ elif choice == 3:
     plt.tight_layout()
     plt.show()
 
-elif choice == 4:
+elif choice == "4":
     netflixDf["release_year"].value_counts().sort_index().tail(20).plot(label="Netflix", color="red")
     primeDf["release_year"].value_counts().sort_index().tail(20).plot(label="Amazon Prime", color="blue")
     plt.title("Yearly Release Trends: Netflix vs Amazon Prime")

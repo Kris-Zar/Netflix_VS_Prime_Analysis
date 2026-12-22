@@ -25,14 +25,14 @@ An interactive CLI-based exploratory data analysis comparing the content librari
 | `1` | **Content Distribution** | Side-by-side pie charts — Movies vs TV Shows on each platform |
 | `2` | **Content Details** | Total titles, movie count, TV show count for both platforms |
 | `3` | **Rating Distribution** | Top-10 content ratings bar chart comparison |
-| `4` | **Yearly Release Trends** | Line chart of titles released per year (last 20 years) |
+| `4` | **Yearly Release Trends** | Line chart of titles released per year (20 latest release years in each dataset) |
 
 ---
 
 ## 📂 Project Structure
 
 ```
-Netflix-Vs-Amazon-Content-Analysis/
+Netflix_VS_Prime_Analysis/
 │
 ├── Netflix_Vs_Amazon.py     # Main analysis script
 ├── Netflix.csv              # Netflix catalog dataset
@@ -49,8 +49,8 @@ Netflix-Vs-Amazon-Content-Analysis/
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/Kris-Zar/Netflix-Vs-Amazon-Content-Analysis.git
-cd Netflix-Vs-Amazon-Content-Analysis
+git clone https://github.com/Kris-Zar/Netflix_VS_Prime_Analysis.git
+cd Netflix_VS_Prime_Analysis
 ```
 
 2. **Install dependencies**
@@ -65,7 +65,9 @@ pip install -r requirements.txt
 python Netflix_Vs_Amazon.py
 ```
 
-4. **Enter a code (1–4)** to view the corresponding analysis
+4. **Enter a code (1–4)** to view the corresponding analysis. Invalid input displays an explanation rather than raising an exception.
+
+The CSVs are loaded from the script directory, so you can also run the script using its absolute path from another working directory. These charts reflect the included catalog snapshots, not live streaming availability.
 
 ---
 
