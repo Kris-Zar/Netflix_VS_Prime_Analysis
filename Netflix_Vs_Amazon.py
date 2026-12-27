@@ -56,14 +56,25 @@ elif choice == "3":
     plt.show()
 
 elif choice == "4":
-    netflixDf["release_year"].value_counts().sort_index().tail(20).plot(label="Netflix", color="red")
-    primeDf["release_year"].value_counts().sort_index().tail(20).plot(label="Amazon Prime", color="blue")
-    plt.title("Yearly Release Trends: Netflix vs Amazon Prime")
-    plt.xlabel("Year")
-    plt.ylabel("Number of Titles")
-    plt.legend()
-    plt.tight_layout()
-    plt.show()
+    netflix_years = pd.to_numeric(netflixDf["release_year"], errors="coerce").dropna()
+    prime_years = pd.to_numeric(primeDf["release_year"], errors="coerce").dropna()
+    all_years = pd.concat([netflix_years, prime_years])
+    if all_years.empty:
+        print("No valid release years in either catalog.")
+    else:
+        latest_year = int(all_years.max())
+        years = range(latest_year - 19, latest_year + 1)
+        netflix_counts = netflix_years.value_counts().reindex(years, fill_value=0)
+        prime_counts = prime_years.value_counts().reindex(years, fill_value=0)
+        fig, ax = plt.subplots(figsize=(12, 6))
+        netflix_counts.plot(label="Netflix", color="red", ax=ax)
+        prime_counts.plot(label="Amazon Prime", color="blue", ax=ax)
+        ax.set_title("Yearly Release Trends: Netflix vs Amazon Prime")
+        ax.set_xlabel("Release year")
+        ax.set_ylabel("Number of catalog titles")
+        ax.legend()
+        plt.tight_layout()
+        plt.show()
 
 else:
     print("Invalid Code! Please enter 1, 2, 3, or 4.")

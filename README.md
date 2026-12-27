@@ -25,7 +25,7 @@ An interactive CLI-based exploratory data analysis comparing the content librari
 | `1` | **Content Distribution** | Side-by-side pie charts — Movies vs TV Shows on each platform |
 | `2` | **Content Details** | Total titles, movie count, TV show count for both platforms |
 | `3` | **Rating Distribution** | Top-10 content ratings bar chart comparison |
-| `4` | **Yearly Release Trends** | Line chart of titles released per year (20 latest release years in each dataset) |
+| `4` | **Yearly Release Trends** | Line chart of titles released per year (the same 20 calendar years ending in the latest year across both snapshots; absent years shown as zero) |
 
 ---
 
