@@ -24,7 +24,7 @@ An interactive CLI-based exploratory data analysis comparing the content librari
 |:---:|---|---|
 | `1` | **Content Distribution** | Side-by-side pie charts — Movies vs TV Shows on each platform |
 | `2` | **Content Details** | Total titles, movie count, TV show count for both platforms |
-| `3` | **Rating Distribution** | Top-10 content ratings bar chart comparison |
+| `3` | **Rating Distribution** | Grouped bars on the same ten rating labels, ranked by combined count (missing ratings shown explicitly) |
 | `4` | **Yearly Release Trends** | Line chart of titles released per year (the same 20 calendar years ending in the latest year across both snapshots; absent years shown as zero) |
 
 ---
@@ -67,7 +67,7 @@ python Netflix_Vs_Amazon.py
 
 4. **Enter a code (1–4)** to view the corresponding analysis. Invalid input displays an explanation rather than raising an exception.
 
-The CSVs are loaded from the script directory, so you can also run the script using its absolute path from another working directory. These charts reflect the included catalog snapshots, not live streaming availability.
+The CSVs are loaded from the script directory, so you can also run the script using its absolute path from another working directory. These charts reflect the included catalog snapshots, not live streaming availability. Rating labels are compared as recorded, not mapped to age-equivalent categories; title counts are not normalized for catalog size.
 
 ---
 

@@ -46,14 +46,29 @@ elif choice == "2":
     print(f"TV Shows: {len(tvShows[1])}")
 
 elif choice == "3":
-    fig, axs = plt.subplots(1, 2, figsize=(14, 6))
-    netflixDf["rating"].value_counts().head(10).plot(kind="bar", ax=axs[0], color="red")
-    primeDf["rating"].value_counts().head(10).plot(kind="bar", ax=axs[1], color="blue")
-    axs[0].set_title("Netflix Rating Distribution")
-    axs[1].set_title("Amazon Prime Rating Distribution")
-    plt.suptitle("Rating Distribution: Netflix vs Amazon Prime")
-    plt.tight_layout()
-    plt.show()
+    # Compare identical rating labels across both catalog snapshots.
+    # Explicitly count missing ratings rather than dropping them silently.
+    netflix_ratings = netflixDf["rating"].astype("string").str.strip().replace("", pd.NA).fillna("Missing rating")
+    prime_ratings = primeDf["rating"].astype("string").str.strip().replace("", pd.NA).fillna("Missing rating")
+    rating_counts = pd.concat([
+        netflix_ratings.value_counts().rename("Netflix"),
+        prime_ratings.value_counts().rename("Amazon Prime"),
+    ], axis=1).fillna(0).astype(int)
+    if rating_counts.empty:
+        print("No rating records in either catalog.")
+    else:
+        # Use one shared top ten, ranked by the combined number of titles.
+        rating_counts["Combined"] = rating_counts.sum(axis=1)
+        top_ratings = (rating_counts.sort_index()
+                       .sort_values("Combined", ascending=False, kind="stable")
+                       .head(10)[["Netflix", "Amazon Prime"]])
+        ax = top_ratings.plot(kind="bar", figsize=(13, 6), color=["red", "blue"])
+        ax.set_title("Top rating labels across both catalog snapshots")
+        ax.set_xlabel("Rating label (as recorded)")
+        ax.set_ylabel("Number of catalog titles")
+        plt.xticks(rotation=45, ha="right")
+        plt.tight_layout()
+        plt.show()
 
 elif choice == "4":
     netflix_years = pd.to_numeric(netflixDf["release_year"], errors="coerce").dropna()
