@@ -9,8 +9,15 @@ primeDf = pd.read_csv(data_dir / "Prime.csv")
 netflixDf = pd.read_csv(data_dir / "Netflix.csv")
 
 
-movies = [netflixDf[netflixDf["type"] == "Movie"], primeDf[primeDf["type"] == "Movie"]]
-tvShows = [netflixDf[netflixDf["type"] == "TV Show"], primeDf[primeDf["type"] == "TV Show"]]
+def content_counts(catalog):
+    types = catalog["type"].astype("string").str.strip()
+    movies = int(types.eq("Movie").sum())
+    shows = int(types.eq("TV Show").sum())
+    return [movies, shows, len(catalog) - movies - shows]
+
+
+catalogs = [("Netflix", netflixDf), ("Amazon Prime", primeDf)]
+content_labels = ["Movies", "TV Shows", "Other / missing"]
 
 print("*" * 43, "Welcome to Netflix Vs Amazon Prime Content Analysis", "*" * 43)
 print("For Following Analysis Enter Code:" )
@@ -27,23 +34,29 @@ choice = input("Enter Code: ").strip()
 if choice == "1":
    
     fig, axs = plt.subplots(1, 2, figsize=(12, 6))
-    axs[0].pie([len(movies[0]), len(tvShows[0])], labels=["Movies", "TV Shows"], autopct="%1.1f%%")
-    axs[1].pie([len(movies[1]), len(tvShows[1])], labels=["Movies", "TV Shows"], autopct="%1.1f%%")
-    axs[0].set_title("Netflix Content Distribution")
-    axs[1].set_title("Amazon Prime Content Distribution")
+    for ax, (platform, catalog) in zip(axs, catalogs):
+        counts = content_counts(catalog)
+        if len(catalog) == 0:
+            ax.text(0.5, 0.5, "No catalog titles", ha="center", va="center",
+                    transform=ax.transAxes)
+            ax.axis("off")
+        else:
+            nonzero = [(label, count) for label, count in zip(content_labels, counts)
+                       if count > 0]
+            ax.pie([count for label, count in nonzero],
+                   labels=[label for label, count in nonzero],
+                   autopct="%1.1f%%")
+        ax.set_title(f"{platform} Content Distribution")
     plt.suptitle("Content Distribution: Netflix vs Amazon Prime")
     plt.tight_layout()
     plt.show()
 
 elif choice == "2":
-    print("\n--- Netflix Content Details ---")
-    print(f"Total Titles: {len(netflixDf)}")
-    print(f"Movies: {len(movies[0])}")
-    print(f"TV Shows: {len(tvShows[0])}")
-    print("\n--- Amazon Prime Content Details ---")
-    print(f"Total Titles: {len(primeDf)}")
-    print(f"Movies: {len(movies[1])}")
-    print(f"TV Shows: {len(tvShows[1])}")
+    for platform, catalog in catalogs:
+        print(f"\n--- {platform} Content Details ---")
+        print(f"Total Titles: {len(catalog)}")
+        for label, count in zip(content_labels, content_counts(catalog)):
+            print(f"{label}: {count}")
 
 elif choice == "3":
     # Compare identical rating labels across both catalog snapshots.
