@@ -38,6 +38,7 @@ Netflix_VS_Prime_Analysis/
 ├── Netflix.csv              # Netflix catalog dataset
 ├── Prime.csv                # Amazon Prime catalog dataset
 ├── requirements.txt         # Python dependencies
+├── tests/                   # Regression tests for the CLI
 ├── LICENSE                  # MIT License
 └── README.md                # Project documentation
 ```
@@ -68,6 +69,12 @@ python Netflix_Vs_Amazon.py
 4. **Enter a code (1–4)** to view the corresponding analysis. Invalid input displays an explanation rather than raising an exception.
 
 The CSVs are loaded from the script directory, so you can also run the script using its absolute path from another working directory. These charts reflect the included catalog snapshots, not live streaming availability. Rating labels are compared as recorded, not mapped to age-equivalent categories; title counts are not normalized for catalog size.
+
+---
+
+## Run the tests
+
+After installing the dependencies, run `python -m unittest discover -s tests -v` from the repository root. Tests use small temporary catalog fixtures and a non-interactive plot backend, so the bundled CSVs are not changed.
 
 ---
 
