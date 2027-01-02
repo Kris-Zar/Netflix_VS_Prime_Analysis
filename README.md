@@ -25,7 +25,7 @@ An interactive CLI-based exploratory data analysis comparing the content librari
 | `1` | **Content Distribution** | Side-by-side pies for movies, TV shows and other/missing types; empty catalogs show a message |
 | `2` | **Content Details** | Total titles and counts of movies, TV shows and other/missing types |
 | `3` | **Rating Distribution** | Grouped bars on the same ten rating labels, ranked by combined count (missing ratings shown explicitly) |
-| `4` | **Yearly Release Trends** | Line chart of titles released per year (the same 20 calendar years ending in the latest year across both snapshots; absent years shown as zero) |
+| `4` | **Yearly Release Trends** | Line chart of titles released per year (the same 20 calendar years ending in the latest year across both snapshots; absent years shown as zero; missing, nonnumeric, fractional and out-of-range years excluded) |
 
 ---
 

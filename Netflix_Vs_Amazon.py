@@ -16,6 +16,13 @@ def content_counts(catalog):
     return [movies, shows, len(catalog) - movies - shows]
 
 
+def valid_release_years(catalog):
+    years = pd.to_numeric(catalog["release_year"], errors="coerce")
+    # Calendar years must be whole numbers in the representable year range.
+    years = years.loc[years.between(1, 9999)]
+    return years.loc[years.mod(1).eq(0)].astype(int)
+
+
 catalogs = [("Netflix", netflixDf), ("Amazon Prime", primeDf)]
 content_labels = ["Movies", "TV Shows", "Other / missing"]
 
@@ -84,8 +91,8 @@ elif choice == "3":
         plt.show()
 
 elif choice == "4":
-    netflix_years = pd.to_numeric(netflixDf["release_year"], errors="coerce").dropna()
-    prime_years = pd.to_numeric(primeDf["release_year"], errors="coerce").dropna()
+    netflix_years = valid_release_years(netflixDf)
+    prime_years = valid_release_years(primeDf)
     all_years = pd.concat([netflix_years, prime_years])
     if all_years.empty:
         print("No valid release years in either catalog.")

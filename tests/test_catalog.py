@@ -73,6 +73,19 @@ class CatalogAnalysisTests(unittest.TestCase):
         self.assertEqual(list(netflix.get_ydata())[-3:], [1, 0, 1])
         self.assertEqual(list(prime.get_ydata())[-3:], [0, 0, 1])
 
+    def test_invalid_years_do_not_distort_the_calendar_window(self):
+        self.run_menu("4", [
+            ("Movie", "PG", 2024), ("Movie", "PG", "bad"),
+            ("Movie", "PG", "inf"), ("Movie", "PG", 2025.5),
+            ("Movie", "PG", 10000), ("Movie", "PG", None),
+        ], [("TV Show", "R", 2023), ("Movie", "R", "-inf")])
+        netflix, prime = plt.gcf().axes[0].lines
+        self.assertEqual(list(netflix.get_xdata()), list(range(2005, 2025)))
+        self.assertEqual(list(netflix.get_ydata())[-2:], [0, 1])
+        self.assertEqual(list(prime.get_ydata())[-2:], [1, 0])
+        self.assertIn("No valid release years", self.run_menu(
+            "4", [("Movie", "PG", "inf")], [("Movie", "R", 2024.5)]))
+
     def test_empty_rating_and_year_data(self):
         self.assertIn("No rating records", self.run_menu("3", [], []))
         self.assertIn("No valid release years", self.run_menu("4", [], []))
